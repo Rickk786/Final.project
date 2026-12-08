@@ -26,18 +26,7 @@ bgm.playbackRate = 0.8;
 // bell
 
 const bell = get("bell");
-bell.volume = 0.1;
-
-function finishGift() {
-
-    bell.currentTime = 0;
-    bell.play();
-
-    setTimeout(function() {
-        bell.pause();
-    }, 2000);
-
-    popup.hidden = true;
+bell.volume = 0.3;
 
 // flashlight
 
