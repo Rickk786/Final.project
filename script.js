@@ -1,4 +1,3 @@
-
 let stage = 1;
 let photos = 0;
 let stars = 0;
