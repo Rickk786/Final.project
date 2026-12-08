@@ -25,7 +25,7 @@ bgm.playbackRate = 0.8;
 // bell
 
 const bell = get("bell");
-bell.volume = 0.3;
+bell.volume = 0.1;
 
 // flashlight
 
