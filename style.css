@@ -1,0 +1,255 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: #ffe4b5;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* fullscreen */
+
+#room {
+    position: fixed;
+    inset: 0;
+}
+
+#background {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* heading, progress */
+
+#title, #hint, #progress {
+    position: absolute;
+    width: 100%;
+    z-index: 20;
+    text-shadow: 0 0 15px black;
+    pointer-events: none;
+}
+
+#title {
+    top: 3%;
+    margin: 0;
+    font-size: clamp(28px, 5vw, 55px);
+    font-weight: normal;
+}
+
+#hint {
+    top: 12%;
+    padding: 0 5%;
+}
+
+#progress {
+    bottom: 2%;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* gift boxes */
+
+.gift {
+    position: absolute;
+    top: 68%;
+    width: 15%;
+    height: 24%;
+    background: transparent;
+    border: none;
+    z-index: 5;
+}
+
+.gift:disabled { display: none; }
+
+#gift1 { left: 14.5%; }
+#gift2 { left: 33%; }
+#gift3 { left: 52%; }
+#gift4 { left: 70%; }
+
+/* flashlight */
+
+#darkness {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 120px at var(--x, 50%) var(--y, 50%),
+        transparent, black
+    );
+    opacity: 0.85;
+    pointer-events: none;
+    transition: opacity 2s;
+    z-index: 10;
+}
+
+/* pop-up cards */
+
+#popup, #wish {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 450px);
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #241b15f5;
+    border: 1px solid #c9a66b;
+    border-radius: 15px;
+    box-shadow: 0 0 60px #0009;
+    z-index: 30;
+    animation: fadeIn 0.8s;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+#cardText {
+    color: #e3cda7;
+    line-height: 1.6;
+}
+
+/* memories */
+
+#memories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.photo {
+    width: 100px;
+    padding: 10px;
+    background: #eee3cf;
+    color: #38271a;
+    border: none;
+    transform: rotate(-5deg);
+    transition: 0.4s;
+}
+
+.photo span {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.photo:nth-child(2) { transform: rotate(5deg); }
+
+.photo.collected {
+    opacity: 0.3;
+    transform: scale(0.9);
+}
+
+/* fireplace, heart */
+
+#fire, #heart {
+    font-size: 100px;
+}
+
+#fire {
+    background: #100c09;
+    border: 6px solid #76543d;
+    border-radius: 50% 50% 5px 5px;
+    padding: 15px;
+    transition: 1s;
+}
+
+#fire.lit {
+    background: #603019;
+    box-shadow: 0 0 50px orange;
+    animation: glow 1s infinite alternate;
+}
+
+#heart {
+    background: transparent;
+    border: none;
+    touch-action: none;
+    user-select: none;
+}
+
+#heart.holding {
+    animation: glow 0.5s infinite alternate;
+}
+
+.bar {
+    width: 80%;
+    height: 8px;
+    margin: 20px auto;
+    background: #ffffff22;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#fill {
+    width: 0;
+    height: 100%;
+    background: #df7373;
+}
+
+/* floating stars */
+
+.star {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: gold;
+    font-size: clamp(40px, 6vw, 85px);
+    text-shadow: 0 0 25px gold, 0 0 40px orange;
+    z-index: 15;
+    animation: float 2s infinite;
+}
+
+#star1 { left: 32%; top: 43%; }
+#star2 { left: 47%; top: 28%; }
+#star3 { left: 62%; top: 45%; }
+
+.star:hover { color: white; }
+
+/* christmas wish */
+
+#wish input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+#wish button {
+    padding: 12px 25px;
+    background: #e3c58b;
+    border: none;
+    border-radius: 25px;
+}
+
+/* animations */
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 10px orange); }
+    to { filter: drop-shadow(0 0 30px orange); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

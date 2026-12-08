@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unwrap December</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1 id="title">Unwrap December</h1>
+
+    <p id="hint">Explore the darkness and find the first gift.</p>
+
+    <div id="room">
+
+        <img id="background" src="images/room1.jpg" alt="Christmas room">
+
+        <!-- gift boxes -->
+
+        <button class="gift" id="gift1" onclick="openGift(1)" aria-label="First gift"></button>
+        <button class="gift" id="gift2" onclick="openGift(2)" aria-label="Second gift" disabled></button>
+        <button class="gift" id="gift3" onclick="openGift(3)" aria-label="Third gift" disabled></button>
+        <button class="gift" id="gift4" onclick="openGift(4)" aria-label="Fourth gift" disabled></button>
+
+        <!-- flashlight -->
+
+        <div id="darkness"></div>
+
+        <!-- gift cards -->
+
+        <div id="popup" hidden>
+
+            <h2 id="cardTitle"></h2>
+
+            <p id="cardText"></p>
+
+            <!-- gift 1, memories -->
+
+            <div id="memories" hidden>
+
+                <button class="photo" onclick="collectPhoto(this)">
+                    <span>🏠</span>
+                    Home
+                </button>
+
+                <button class="photo" onclick="collectPhoto(this)">
+                    <span>📷</span>
+                    Friends
+                </button>
+
+                <button class="photo" onclick="collectPhoto(this)">
+                    <span>🌅</span>
+                    Childhood
+                </button>
+
+            </div>
+
+            <!-- gift 2, fireplace -->
+
+            <div id="fireplace" hidden>
+
+                <button id="fire" onclick="lightFire()" aria-label="Light fireplace">
+                    🪵
+                </button>
+
+            </div>
+
+            <!-- gift 3, heart -->
+
+            <div id="love" hidden>
+
+                <button id="heart" aria-label="Hold heart">❤️</button>
+
+                <div class="bar">
+                    <div id="fill"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- gift 4, stars -->
+
+        <button class="star" id="star1" onclick="collectStar(this)" aria-label="First star" hidden>★</button>
+        <button class="star" id="star2" onclick="collectStar(this)" aria-label="Second star" hidden>★</button>
+        <button class="star" id="star3" onclick="collectStar(this)" aria-label="Third star" hidden>★</button>
+
+        <!-- wish -->
+
+        <div id="wish" hidden>
+
+            <h2>Make a Wish</h2>
+
+            <p>What do you hope for next year?</p>
+
+            <input id="wishInput" placeholder="Your Christmas wish..." aria-label="Your wish">
+
+            <button onclick="makeWish()">Make a Wish</button>
+
+        </div>
+
+    </div>
+
+    <p id="progress">0 / 4 gifts opened</p>
+
+    <!-- bgm -->
+
+    <audio id="bgm" src="audio/christmas.mp3" autoplay loop></audio>
+
+    <!-- bell -->
+
+    <audio id="bell" src="audio/bell.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
